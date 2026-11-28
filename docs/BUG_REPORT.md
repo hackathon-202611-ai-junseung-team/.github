@@ -160,5 +160,26 @@ POST /trips/{trip_id}/itinerary
 | BUG-003 | AI 예산 초과 미검증 | Medium | BE팀 |
 | BUG-004 | AI fallback 구분 불가 | Low | BE팀 + FE팀 |
 
-> **참고**: 위 버그는 모두 `tests/test_p0_security_ai.py`의 자동화 테스트로 재현 가능합니다.  
+> **참고**: 위 BE 버그는 모두 `tests/test_p0_security_ai.py`의 자동화 테스트로 재현 가능합니다.  
 > 비즈니스 로직 수정은 하지 않았으며, 발견 사실만 보고합니다.
+
+---
+
+## 프론트엔드 버그 (6건)
+
+> **검증 환경**: Playwright 1.52.0 + Chromium (headless), Vite 8.4 dev server  
+> **기준 커밋**: `fd719d4` → `7079ee1` (Front origin/main)  
+> **재현 테스트**: `tests/fe-p0.spec.js` (Front repo `test/fe-p0-functional` 브랜치)  
+> **상세 보고서**: [`FE_TEST_REPORT.md`](FE_TEST_REPORT.md)
+
+| FE-BUG-ID | 제목 | 심각도 | 구분 | 발견 방식 |
+|-----------|------|:------:|------|-----------|
+| FE-BUG-001 | AccommodationPage "여행 릴스" 텍스트 미수정 (숏폼→롱폼 미반영) | Medium | FE | 정적 분석 |
+| FE-BUG-002 | SharePage totalCost null 시 `.toLocaleString()` 크래시 → 흰 화면 | **High** | FE+BE | **실제 브라우저 재현 (FE-T29 FAIL)** |
+| FE-BUG-003 | ReelPlayer useEffect 의존성 배열 누락 | Medium | FE | 정적 분석 |
+| FE-BUG-004 | 새로고침 시 useLocation().state 소실 → 여행 데이터 초기화 | **High** | FE | 정적 분석 |
+| FE-BUG-005 | SharePage days null 미검증 → 크래시 가능 | Medium | FE+BE | 정적 분석 |
+| FE-BUG-006 | JoinPage catch 변수 섀도잉 | Low | FE | 정적 분석 |
+
+> FE-BUG-002는 Playwright 테스트 FE-T29에서 실제 Chromium 브라우저 렌더링을 통해 크래시가 재현되었습니다.  
+> 테스트 통과를 위해 기대 결과를 변경하지 않았으며, **FAIL 상태 그대로 유지**합니다.
