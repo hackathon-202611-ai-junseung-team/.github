@@ -96,7 +96,7 @@ flowchart TB
 | 여행지 추천 | 조건 필터링 + 예상 경비 계산 | 예산·출발지·거리·기간·인원 | 조건 충족 지역 목록 + 경비 | 01 |
 | 릴스 탐색 | 지역별 릴스 반환 + 저장 관리 | 지역 선택, 저장 액션 | 릴스 카드 목록, 저장 장소 | 02 |
 | AI 일정 생성 | 속마음·장소·예산 취합 → AI 호출 | 저장 장소·속마음·남은 예산 | 일차별 코스 + 공유 링크 | 03 |
-| 예산 추적 | 담기/빼기 시 잔액 실시간 계산 | 숙소·식당 선택 | 예상 총액, 남은 예산 | 04 |
+| 예산 추적 | 담기/빼기 시 잔액 실시간 계산 | 장소 선택 (숙소·식당·관광지·카페) | 예상 총액, 남은 예산 | 04 |
 
 ---
 
@@ -148,6 +148,7 @@ erDiagram
     TRIP_GROUP ||--o{ SAVED_PLACE : "저장 장소"
     TRIP_GROUP ||--|| ITINERARY : "최종 일정"
     MEMBER ||--o{ PREFERENCE : "속마음"
+    REGION ||--o{ PLACE : "장소"
 
     TRIP_GROUP {
         uuid id PK
@@ -175,6 +176,17 @@ erDiagram
         float lat
         float lng
         string reel_url "원본 릴스 URL"
+    }
+    PLACE {
+        uuid id PK
+        uuid region_id FK
+        string name "장소명"
+        string type "accommodation | restaurant | attraction | cafe"
+        int price_per_unit "단가 (원)"
+        string unit "박 | 인"
+        string image_url "이미지 URL (선택)"
+        float lat
+        float lng
     }
     PREFERENCE {
         uuid id PK
