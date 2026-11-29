@@ -1,8 +1,6 @@
 # 여행점 ✈️
 > 예산과 거리를 입력하면 릴스로 국내 여행지를 고르는 여행 플래너
 
-![여행점 한눈에 보기](https://raw.githubusercontent.com/hackathon-202611-ai-junseung-team/.github/main/docs/images/overview.svg)
-
 ## 왜 만드나
 
 여행지를 고를 때 블로그 검색과 SNS 탐색, 비용 계산을 각자 따로 하다 보면 정작 "우리가 갈 수 있는 곳"을 찾기가 어렵습니다.
